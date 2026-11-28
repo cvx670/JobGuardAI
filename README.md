@@ -9,17 +9,29 @@ A student project that compares machine-learning models for identifying suspicio
 - `ollama-bot/README.md` — instructions for the optional local chat assistant.
 - `requirements.txt` — Python packages used by the project.
 
-The source dataset, trained model file, virtual environment, and local cache files are not included. The notebook creates the trained model after you provide the dataset and run it.
+The CSV dataset, trained model file, virtual environment, and local cache files are not stored in the source tree. The notebook creates the trained model after you download the dataset and run it.
 
 ## Dataset
 
-The notebook was developed with the Employment Scam Aegean Dataset (EMSCAD), described by Vidros et al. (2017). EMSCAD contains historical job postings and has a small fraud class. The CSV is not included here because its redistribution terms were not confirmed for this project. Obtain it from a source you are allowed to use, check that source's terms, then save it as `data/fake_job_postings.csv`.
+This project uses the Employment Scam Aegean Dataset (EMSCAD), described by Vidros et al. (2017). It contains job postings collected in 2012–2014 and is a historical research dataset, so it does not represent current job scams.
 
-Paper: Vidros, S., et al. “Automatic Detection of Online Recruitment Frauds: Characteristics, Methods, and a Public Dataset.” *Future Internet*, 9(1), 6 (2017). https://doi.org/10.3390/fi9010006
+Download the project copy from the [dataset-v1 GitHub release](https://github.com/cvx670/JobGuardAI/releases/download/dataset-v1/fake_job_postings.csv), then save it as `data/fake_job_postings.csv` in the project folder. The file is about 50 MB.
+
+The source is [Shivam Bansal's Kaggle copy](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction). That uploader labels their copy CC0; Kaggle says license labels are supplied by uploaders, so check the source page and its terms yourself before reusing or redistributing the data. The dataset originates from the work described in this [EMSCAD paper](https://doi.org/10.3390/fi9010006).
+
+### Replacing the dataset with a newer one
+
+If you have a newer job-posting dataset and permission to use it, you can replace this CSV:
+
+1. Make a backup of the current `data/fake_job_postings.csv`.
+2. Put the replacement file at `data/fake_job_postings.csv`.
+3. Check that it includes the columns used by this notebook: `title`, `description`, `requirements`, `company_profile`, and `fraudulent`. The label should use `1` for fraudulent and `0` for legitimate postings. If the new dataset has different column names or labels, update the notebook's column mapping and preprocessing first.
+4. Run every notebook cell from the beginning, then compare the evaluation results. The reported scores below apply only to the EMSCAD version linked above.
+5. If you publish a replacement dataset, confirm its license allows public sharing, credit its source, and update this README and the release link.
 
 ## Run locally (Windows PowerShell)
 
-1. Install Python 3.10 or newer and obtain the dataset as described above.
+1. Install Python 3.10 or newer and download the dataset as described above.
 2. From the project folder, create an environment and install packages:
 
    ```powershell
@@ -46,4 +58,4 @@ On the notebook's held-out split, the tuned Linear SVM reached about 0.89 fraud-
 
 ## License
 
-The MIT license in `LICENSE` applies to this project's code only. It does not grant rights to the EMSCAD dataset, downloaded files, trained model artifacts, or Ollama/Qwen model weights. Check the applicable terms for those separately.
+The MIT license in `LICENSE` applies to this project's code only. It does not grant rights to the EMSCAD dataset, downloaded files, trained model artifacts, or Ollama/Qwen model weights. The linked Kaggle copy is labeled CC0 by its uploader; check the dataset source's terms before reusing it.
